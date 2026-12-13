@@ -7,3 +7,7 @@ def deduct_stock(stock: dict, sku: str, qty: int) -> int:
     raise ValueError("Insufficient stock")
   stock[sku] = current - qty
   return stock[sku]
+
+def restock_item(stock: dict, sku: str, qty: int) -> int:
+  stock[sku] = stock.get(sku, 0) + qty
+  return stock[sku]
